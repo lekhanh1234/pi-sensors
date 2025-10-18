@@ -1,0 +1,24 @@
+services:
+  dht22-reader:
+    build: .
+    container_name: dht22-reader
+    restart: unless-stopped
+    environment:
+      - GPIO_PIN=4        # Override to your data pin
+      - POLL_INTERVAL=2.0 # seconds
+      # Help Blinka platform detection in containers
+      - BLINKA_FORCECHIP=BCM2XXX
+      - BLINKA_FORCEBOARD=RASPBERRY_PI_4B
+    devices:
+      # Provide GPIO character devices (gpiod)
+      - "/dev/gpiochip0:/dev/gpiochip0"
+      - "/dev/gpiochip1:/dev/gpiochip1"
+      # Provide legacy RPi.GPIO access (Blinka fallback)
+      - "/dev/gpiomem:/dev/gpiomem"
+    # If running on Pi, host networking can simplify access
+    network_mode: host
+    privileged: true
+    volumes:
+      - "/sys:/sys"
+      - "/proc/device-tree:/proc/device-tree:ro"
+

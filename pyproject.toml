@@ -1,0 +1,20 @@
+[project]
+name = "pi-sensors"
+version = "0.1.0"
+description = "Read temperature and humidity from an Adafruit DHT22 sensor and print to stdout"
+requires-python = ">=3.10"
+dependencies = [
+  "adafruit-circuitpython-dht",
+  "Adafruit-Blinka",
+  "gpiod",
+  "RPi.GPIO"
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+dev-dependencies = []
+
+
